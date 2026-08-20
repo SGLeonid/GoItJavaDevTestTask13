@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS planet (
 
 CREATE TABLE IF NOT EXISTS ticket (
     id BIGINT PRIMARY KEY NOT NULL AUTO_INCREMENT,
-    created_at DATE,
+    created_at TIMESTAMP WITH TIME ZONE,
     client_id BIGINT NOT NULL,
     from_planet_id VARCHAR(32) NOT NULL,
     to_planet_id VARCHAR(32) NOT NULL,

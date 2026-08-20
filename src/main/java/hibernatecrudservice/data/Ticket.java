@@ -5,7 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.time.LocalDate;
+import java.time.OffsetDateTime;
 
 @Data
 @AllArgsConstructor
@@ -19,7 +19,7 @@ public class Ticket {
     private Long id;
 
     @Column(name = "created_at")
-    private LocalDate createdAt;
+    private OffsetDateTime createdAt;
 
     @ManyToOne
     @JoinColumn(name = "client_id", nullable = false)

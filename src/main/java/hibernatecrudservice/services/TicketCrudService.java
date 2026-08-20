@@ -9,6 +9,7 @@ import org.hibernate.Transaction;
 import org.hibernate.query.Query;
 
 import java.time.LocalDate;
+import java.time.OffsetDateTime;
 import java.util.List;
 
 public class TicketCrudService implements ICrudService<Ticket, Long> {
@@ -46,10 +47,10 @@ public class TicketCrudService implements ICrudService<Ticket, Long> {
         }
     }
 
-    public List<Ticket> findByCreatedAt(LocalDate date) throws DatabaseException {
+    public List<Ticket> findByCreatedAt(OffsetDateTime timestamp) throws DatabaseException {
         try (Session session = HibernateUtil.getInstance().openSession()) {
             Query<Ticket> query = session.createQuery("from ticket where createdAt = :date", Ticket.class);
-            query.setParameter("date", date);
+            query.setParameter("date", timestamp);
             return query.list();
         } catch (HibernateException e) {
             throw new DatabaseException("Hibernate error: " + e.getMessage(), e);
@@ -117,6 +118,14 @@ public class TicketCrudService implements ICrudService<Ticket, Long> {
     private void validateTicket(Ticket ticket) {
         if (ticket.getClient() == null || ticket.getFromPlanet() == null || ticket.getToPlanet() == null) {
             throw new IllegalArgumentException("Fields 'client', 'fromPlanet' or 'toPlanet' mustn't be null");
+        }
+
+        if (ticket.getFromPlanet().getId().trim().isEmpty()) {
+            throw new IllegalArgumentException("ID of fromPlanet field mustn't be empty string");
+        }
+
+        if (ticket.getToPlanet().getId().trim().isEmpty()) {
+            throw new IllegalArgumentException("ID of toPlanet field mustn't be empty string");
         }
     }
 }

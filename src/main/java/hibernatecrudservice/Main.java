@@ -6,6 +6,7 @@ import hibernatecrudservice.data.Ticket;
 import hibernatecrudservice.services.*;
 
 import java.time.LocalDate;
+import java.time.OffsetDateTime;
 import java.time.ZoneId;
 import java.util.List;
 import java.util.logging.Logger;
@@ -93,7 +94,7 @@ public class Main {
             // Create new ticket
 
             Ticket ticket = new Ticket();
-            ticket.setCreatedAt(LocalDate.now(ZoneId.of("UTC")));
+            ticket.setCreatedAt(OffsetDateTime.now(ZoneId.of("UTC")));
             ticket.setClient(clientService.read(1L));
             ticket.setFromPlanet(planetService.read("S2398BC"));
             ticket.setToPlanet(planetService.read("K218B"));
@@ -117,9 +118,9 @@ public class Main {
             LOGGER.info("Tickets after delete: " + ticketService.findAll());
 
             // Find client tickets by ID
-            LocalDate ticketDate = LocalDate.of(2079, 9, 10);
+            OffsetDateTime timestamp = OffsetDateTime.parse("2079-09-10T11:51:55Z");
             LOGGER.info("Tickets of client 1: " + ticketService.findByClientId(1L));
-            LOGGER.info("Tickets created at 2079-09-10: " + ticketService.findByCreatedAt(ticketDate));
+            LOGGER.info("Tickets created at 2079-09-10T11:51:55Z: " + ticketService.findByCreatedAt(timestamp));
             LOGGER.info("Tickets from K218B: " + ticketService.findByFromPlanet("K218B"));
             LOGGER.info("Tickets to K218B: " + ticketService.findByToPlanet("K218B"));
 
